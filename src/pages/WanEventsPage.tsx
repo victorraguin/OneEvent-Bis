@@ -5,6 +5,8 @@ import "../styles/wanevents.css";
 import Faq from "../components/seo/Faq";
 import ServiceArea from "../components/seo/ServiceArea";
 import MobileMenu, { NavLink } from "../components/design/MobileMenu";
+import AvisSection from "../components/wanevents/AvisSection";
+import { hasAvisSection } from "../content/avis";
 import PhotoReel from "../components/design/PhotoReel";
 import OrbitTags from "../components/wanevents/OrbitTags";
 import { FloatingInstagram, NavInstagram } from "../components/design/InstagramFollow";
@@ -14,7 +16,6 @@ import {
   InstagramIcon,
   MailIcon,
   PhoneIcon,
-  StarIcon,
   SwipeIcon,
 } from "../components/design/Icons";
 import {
@@ -44,7 +45,7 @@ const NAV: NavLink[] = [
   { href: "#services", label: "Animations" },
   { href: "#about", label: "Marco" },
   { href: "#galerie", label: "Galerie" },
-  { href: "#avis", label: "Avis" },
+  ...(hasAvisSection ? [{ href: "#avis", label: "Avis" }] : []),
 ];
 
 const MOBILE_NAV: NavLink[] = [...NAV, { href: "#zone", label: "Zone" }, { href: "#faq", label: "FAQ" }];
@@ -59,27 +60,6 @@ const EVENT_TYPES = [
   { id: "team", label: "Team building" },
   { id: "mc", label: "Maître de cérémonie" },
   { id: "autre", label: "Autre idée" },
-];
-
-const TESTIMONIALS = [
-  {
-    quote: "Une expérience incroyable pour notre équipe ! Marco a su créer une ambiance unique et fédératrice.",
-    name: "Sophie Martin",
-    company: "Tech Solutions",
-    dot: "#5b8e4f",
-  },
-  {
-    quote: "Le blind test organisé par Marco était parfaitement adapté à notre soirée d'entreprise. Un vrai succès !",
-    name: "Jean Dupont",
-    company: "Startup Innovation",
-    dot: "#121212",
-  },
-  {
-    quote: "Les ateliers de percussion ont apporté une nouvelle dimension à notre team building. Merci Marco !",
-    name: "Marie Lambert",
-    company: "Creative Agency",
-    dot: "#ffa07a",
-  },
 ];
 
 const Logo: React.FC<{ size?: number }> = ({ size = 34 }) => (
@@ -98,14 +78,6 @@ const Marquee: React.FC<{ items: string[]; sep: string }> = ({ items, sep }) => 
         <span key={`${copy}-${item}-sep`}>{sep}</span>,
       ])
     )}
-  </div>
-);
-
-const Stars: React.FC = () => (
-  <div className="we-stars" role="img" aria-label="5 étoiles sur 5">
-    {[0, 1, 2, 3, 4].map((i) => (
-      <StarIcon key={i} size={20} />
-    ))}
   </div>
 );
 
@@ -479,37 +451,7 @@ const WanEventsPage: React.FC = () => {
         <PhotoReel photos={WE_GALLERY} />
 
         {/* ============ AVIS ============ */}
-        <section id="avis" className="we-testimonials" aria-labelledby="avis-title">
-          <div className="we-wrap">
-            <h2 id="avis-title" className="we-h2">
-              Ce qu'ils <span className="we-accent">en disent</span>
-            </h2>
-            <div className="we-testi">
-              {TESTIMONIALS.map((t, i) => (
-                <figure key={t.name} className={`we-quote we-quote-${i + 1}`}>
-                  {i === 1 ? (
-                    <svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true">
-                      <path
-                        d="M0 34V20C0 8 6 1.5 18 0v7c-5 1.2-8 4.5-8 10h8v17zm26 0V20c0-12 6-18.5 18-20v7c-5 1.2-8 4.5-8 10h8v17z"
-                        fill="#121212"
-                      />
-                    </svg>
-                  ) : (
-                    <Stars />
-                  )}
-                  <blockquote>« {t.quote} »</blockquote>
-                  <figcaption>
-                    <span style={{ background: t.dot }} aria-hidden="true" />
-                    <span>
-                      <strong>{t.name}</strong>
-                      <small>{t.company}</small>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
+        {hasAvisSection && <AvisSection />}
 
         <ServiceArea intro="Je me déplace facilement chez vous, dans vos locaux ou dans la salle que vous avez réservée." />
         <Faq items={WANEVENTS_FAQ} />
@@ -579,7 +521,7 @@ const WanEventsPage: React.FC = () => {
               <strong>Wan'Events</strong>
               <a href="#about">Marco Douka</a>
               <a href="#galerie">Galerie</a>
-              <a href="#avis">Avis</a>
+              {hasAvisSection && <a href="#avis">Avis</a>}
               <a href="#faq">Questions fréquentes</a>
             </div>
             <div className="we-foot-col">
