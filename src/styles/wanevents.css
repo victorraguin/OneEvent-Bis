@@ -187,24 +187,60 @@
 .we-g5 { height: 420px; border-radius: 32px 32px 999px 999px; }
 .we-g5 img { object-position: 30% center; }
 
-/* ---------- Avis ---------- */
+/* ---------- Avis (logos + témoignages, contenu dans src/content/avis.ts) ---------- */
 .we-testimonials { padding: 40px 0 120px; }
-.we-testimonials .we-h2 { font-size: 56px; margin-bottom: 48px; }
+.we-testimonials .we-h2 { font-size: 56px; }
+.we-testimonials .we-sec-head { margin-bottom: 40px; }
+
+/* Bandeau de logos */
+.we-logos { position: relative; margin: 0 0 56px; display: flex; flex-direction: column; gap: 18px; }
+.we-logos-label { text-align: center; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--we-faint); }
+.we-logos-track { display: flex; width: max-content; animation: we-marquee 40s linear infinite; }
+.we-logos:hover .we-logos-track { animation-play-state: paused; }
+.we-logos::before, .we-logos::after { content: ""; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 1; pointer-events: none; }
+.we-logos::before { left: 0; background: linear-gradient(90deg, #121212, rgba(18,18,18,0)); }
+.we-logos::after { right: 0; background: linear-gradient(270deg, #121212, rgba(18,18,18,0)); }
+.we-logos-row { display: flex; gap: 16px; padding: 0 8px; margin: 0; list-style: none; }
+.we-logo-chip { display: flex; align-items: center; justify-content: center; height: 92px; min-width: 210px; padding: 0 36px; border-radius: 999px; background: #1e1c1b; border: 1px solid #2e2a28; text-decoration: none; transition: background .25s, border-color .25s, transform .25s; }
+.we-logo-chip:hover { background: #262321; border-color: #4a4440; transform: translateY(-3px); }
+.we-logo-chip img { display: block; max-height: 46px; max-width: 150px; width: auto; object-fit: contain; filter: grayscale(1) brightness(1.6); opacity: .75; transition: filter .3s, opacity .3s; }
+.we-logo-chip:hover img { filter: none; opacity: 1; }
+.we-logo-name { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: #cfc6bf; white-space: nowrap; transition: color .25s; }
+.we-logo-chip:hover .we-logo-name { color: var(--we-peach); }
+
+/* Cartes d'avis */
 .we-testi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .we-quote { margin: 0; background: #1e1c1b; border-radius: 36px 36px 36px 8px; padding: 32px; display: flex; flex-direction: column; gap: 22px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .we-quote:hover { transform: translateY(-6px) rotate(-.6deg); }
+.we-quote-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
+.we-quote-top svg[width="44"] { color: var(--we-peach); }
+.we-quote-tag { flex: none; border: 1.5px solid #4a4440; border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--we-peach); }
 .we-quote blockquote { margin: 0; font-size: 19px; line-height: 1.55; }
 .we-quote figcaption { display: flex; align-items: center; gap: 12px; }
-.we-quote figcaption > span:first-child { flex: none; width: 44px; height: 44px; border-radius: 999px; }
 .we-quote figcaption > span:last-child { display: flex; flex-direction: column; }
+.we-quote-dot { flex: none; width: 48px; height: 48px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 14px; color: #f5efe6; }
+.we-quote-logo { flex: none; width: 56px; height: 56px; border-radius: 999px; background: #f5efe6; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; }
+.we-quote-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .we-quote strong { font-weight: 500; }
 .we-quote small { color: var(--we-faint); font-size: 14px; }
 .we-stars { display: flex; gap: 4px; color: var(--we-peach); }
 .we-quote-2 { margin-top: 40px; background: var(--we-accent); color: #121212; border-radius: 36px 36px 8px 36px; }
+.we-quote-2 .we-quote-top svg[width="44"] { color: #121212; }
+.we-quote-2 .we-quote-tag { border-color: rgba(18,18,18,.35); color: #121212; }
 .we-quote-2 blockquote { font-size: 21px; line-height: 1.5; font-weight: 500; }
 .we-quote-2 strong { font-weight: 700; }
 .we-quote-2 small { color: #121212; }
+.we-quote-2 .we-quote-dot { box-shadow: 0 0 0 2px rgba(18,18,18,.15); }
 .we-quote-3 { border-radius: 36px 8px 36px 36px; }
+.we-quote-3 .we-quote-dot { color: #121212; }
+
+@media (prefers-reduced-motion: reduce) {
+  .we-logos-track { animation: none; width: auto; }
+  .we-logos-track { justify-content: center; flex-wrap: wrap; }
+  .we-logos-row { flex-wrap: wrap; justify-content: center; }
+  .we-logos-row[aria-hidden="true"] { display: none; }
+  .we-logos::before, .we-logos::after { display: none; }
+}
 
 /* ---------- Contact ---------- */
 .we-contact { padding: 0 16px 80px; scroll-margin-top: 16px; }
@@ -313,7 +349,7 @@
   .we-sec-lead { display: none; }
   .we-eyebrow { font-size: 12px; padding: 7px 14px; }
   .we-h2, .we-about-copy .we-h2 { font-size: 32px; line-height: 1.08; }
-  .we-testimonials .we-h2 { font-size: 30px; margin-bottom: 24px; }
+  .we-testimonials .we-h2 { font-size: 30px; }
   .we-services .we-wrap:last-child { padding: 0; }
   .we-bento { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 8px; scrollbar-width: none; }
   .we-bento::-webkit-scrollbar, .we-testi::-webkit-scrollbar { display: none; }
@@ -365,7 +401,15 @@
 
   .we-testimonials { padding: 0 0 64px; }
   .we-testimonials .we-wrap { padding: 0; }
-  .we-testimonials .we-h2 { padding: 0 20px; }
+  .we-testimonials .we-sec-head { padding: 0 20px; margin-bottom: 26px; }
+  .we-logos { margin-bottom: 28px; gap: 12px; }
+  .we-logos::before, .we-logos::after { width: 40px; }
+  .we-logos-row { gap: 10px; padding: 0 5px; }
+  .we-logos-track { animation-duration: 30s; }
+  .we-logo-chip { height: 68px; min-width: 150px; padding: 0 24px; }
+  .we-logo-chip img { max-height: 34px; max-width: 110px; }
+  .we-logo-name { font-size: 14px; }
+  .we-quote-tag { font-size: 12px; padding: 5px 12px; }
   .we-testi { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 8px; scrollbar-width: none; }
   .we-quote { flex: none; width: 300px; padding: 26px; gap: 18px; scroll-snap-align: center; border-radius: 30px 30px 30px 8px; }
   .we-quote-2 { margin-top: 0; border-radius: 30px 30px 8px 30px; }
