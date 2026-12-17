@@ -62,14 +62,12 @@ export const SOCIAL = {
 };
 
 /**
- * Domicile de Marco : entre Nantes et Pornic, à égale distance de Nantes et
- * de Saint-Nazaire. Commune exacte à renseigner (adresse JSON-LD et
- * geo.placename) ; tant qu'elle vaut `null`, seuls le département et la
- * région sont publiés.
+ * Domicile de Marco (adresse JSON-LD et geo.placename). Doit rester identique
+ * à la commune de la fiche Google Business (adresse masquée, zone desservie).
  */
 export const HOME_BASE = {
-  locality: null as string | null,
-  postalCode: null as string | null,
+  locality: "Chaumes-en-Retz" as string | null,
+  postalCode: "44320" as string | null,
   region: "Pays de la Loire",
   department: "Loire-Atlantique",
   country: "FR",
